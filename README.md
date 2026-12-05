@@ -1,0 +1,34 @@
+# Alarm dan Pengingat Terjadwal
+
+Aplikasi alarm, kalender, jam dunia, stopwatch, dan timer. Berbasis web (HTML, CSS, JavaScript), data tersinkron lewat Supabase, dibungkus Capacitor menjadi APK Android.
+
+## Fitur
+- Alarm (label, kategori, hari berulang, nada, tunda), mode pilih dan hapus banyak
+- Kalender (tahun, bulan, minggu, hari) dengan acara berulang
+- Jam analog, jam dunia, agenda hari ini
+- Stopwatch dan timer
+- Masuk/daftar (Supabase Auth), sinkronisasi data, tema gelap/terang, ekspor data
+
+## Struktur singkat
+```
+src/
+  index.html, main.js        pintu masuk
+  core/                      data, penyimpanan, validasi, navigasi
+  features/                  satu folder per fitur
+  services/                  Supabase, audio, notifikasi
+  ui/                        modal, toast, wheel picker
+  styles/                    CSS bernomor (urutan penting)
+  config/                    config.js (rahasia lokal) dan contohnya
+supabase/migrations/         SQL database
+docs/                        panduan
+```
+Peta lengkap "mau ubah apa, buka file mana" ada di [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md).
+
+## Mulai
+Ikuti [docs/SETUP.md](docs/SETUP.md). Untuk Supabase: [docs/SUPABASE.md](docs/SUPABASE.md).
+
+## Keterbatasan saat ini
+- Alarm saat aplikasi tertutup atau layar mati belum berbunyi. Perlu plugin notifikasi lokal Capacitor (tahap berikutnya).
+- Tautan konfirmasi email Supabase memakai `location.hash` dan butuh deep link agar bisa kembali ke APK. Belum ditangani.
+- Ikon aplikasi belum ada (`src/assets/icons/` masih kosong).
+- Kode berjalan sebagai script biasa (bukan ES modules) agar perilakunya identik dengan file aslinya. Lihat catatan di ARSITEKTUR.md.

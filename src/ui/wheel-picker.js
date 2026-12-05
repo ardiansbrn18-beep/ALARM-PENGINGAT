@@ -1,0 +1,4 @@
+/* @berkas: src/ui/wheel-picker.js | wheel picker jam/menit | asal: baris 228-230 alarm-pengingat.html */
+function wheel(n,v,lab){const w=el('div','wc');w.tabIndex=0;w.setAttribute('role','spinbutton');w.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();w.scrollTop+=e.key==='ArrowDown'?IH:-IH}};w.innerHTML=Array.from({length:n},(_,i)=>`<i>${lab?lab(i):p(i)}</i>`).join('');
+const fx=()=>{const s=w.scrollTop;w.setAttribute('aria-valuenow',Math.round(s/IH));[...w.children].forEach((c,i)=>{const d=Math.abs(i*IH-s)/IH;c.style.opacity=Math.max(.12,1-d*.42);c.style.transform=`scale(${Math.max(.72,1-d*.1)})`;c.style.color=d<.5?'var(--tx)':'var(--m1)'})};
+w.addEventListener('scroll',()=>requestAnimationFrame(fx));w.get=()=>Math.round(w.scrollTop/IH);w.set=x=>{w.scrollTop=x*IH;fx()};w.v=v;return w}

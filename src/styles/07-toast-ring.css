@@ -1,0 +1,13 @@
+#toast{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px) scale(.94);background:#3b3b3b;color:#fff;padding:12px 20px;border-radius:24px;font-size:14px;opacity:0;transition:transform .45s var(--sp),opacity .3s;z-index:60;max-width:88%;text-align:center;pointer-events:none}
+#toast.in{opacity:1;transform:translate(-50%,0)}
+.rg2{position:absolute;inset:0;z-index:40;background:radial-gradient(circle at 50% 35%,var(--rg1),var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;opacity:0;transform:scale(1.06);transition:opacity .45s var(--e),transform .5s var(--e)}
+.rg2.in{opacity:1;transform:none}.rg2 p{color:var(--m1);margin-top:8px;max-width:300px}.rg2 .btns{width:100%;margin-top:36px}
+.pl{position:relative;width:110px;height:110px;display:grid;place-items:center;margin-bottom:36px}
+.pl i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--b);animation:pu 2.4s infinite var(--e) backwards}
+.pl i:nth-child(2){animation-delay:.8s}.pl i:nth-child(3){animation-delay:1.6s}
+@keyframes pu{from{transform:scale(.6);opacity:.9}to{transform:scale(2.3);opacity:0}}
+.pl svg{width:54px;height:54px;color:var(--tx);animation:bl .9s infinite}
+@keyframes bl{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-8deg)}}
+.rt{font-size:64px}.rl{font-size:22px;margin-top:6px}
+#tg{right:52px}#tg svg{display:block;margin:auto}@keyframes rot{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+[hidden]{display:none!important}

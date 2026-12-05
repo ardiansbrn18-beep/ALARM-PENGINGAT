@@ -1,0 +1,3 @@
+/* @berkas: src/services/audio.js | nada alarm (beep) dan AudioContext | asal: baris 225-226 alarm-pengingat.html */
+function beep(t,v){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const T=[[880,'square',.1],[523,'sine',.3],[1320,'triangle',.2]][t||0],o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=T[1];o.frequency.value=T[0];o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(T[2]*(v==null?1:v),n+.02);g.gain.exponentialRampToValueAtTime(.001,n+.45);o.start(n);o.stop(n+.5)}catch(e){}}
+document.addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}});

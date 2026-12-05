@@ -1,0 +1,14 @@
+.seg2{display:flex;gap:6px;margin:2px 0 12px}.seg2 .chip{flex:1;text-align:center;padding:8px 0;font-size:13px}
+.ua{animation:up .45s var(--e)}.r{animation:mr .45s var(--e)}.l{animation:ml .45s var(--e)}
+#vy{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px}.ym{cursor:pointer;transition:transform .2s}.ym:active{transform:scale(.94)}
+.mt{font-size:19px;margin-bottom:6px}.mt.cu{color:var(--bt)}
+.yg{display:grid;grid-template-columns:repeat(7,1fr);font-size:10.5px;text-align:center;row-gap:5px}.yg u{text-decoration:none;color:var(--m1)}.yg i{font-style:normal}.yg i.we{color:var(--we)}.yg i.td{background:var(--bb);color:#fff;border-radius:5px}
+.th{display:grid;align-items:end;padding-bottom:4px}.wk{font-size:12px;color:var(--m2);text-align:center;align-self:center}
+.tc{text-align:center;cursor:pointer}.tc small{display:block;font-size:12px;color:var(--m1)}.tc b{display:block;margin:2px auto;width:min(44px,90%);height:44px;line-height:44px;border-radius:14px;font-weight:300;font-size:19px;transition:background .3s}.tc.we b{color:var(--we)}.tc.td b{background:var(--bb);color:#fff}
+.tg{position:relative;margin-top:6px}.hr{position:absolute;left:44px;right:0;border-top:1px solid var(--ln)}.hr span{position:absolute;left:-44px;top:-8px;width:40px;text-align:center;font-size:11px;color:var(--m2)}
+.vl{position:absolute;top:0;bottom:0;border-left:1px solid var(--ln)}
+.te{position:absolute;height:40px;background:rgba(43,124,255,.24);border-radius:8px;padding:4px 6px;font-size:12px;line-height:1.2;overflow:hidden;cursor:pointer;animation:pop .4s var(--sp) backwards}.te.al{background:rgba(255,160,40,.26)}
+.nl{position:absolute;height:2px;background:var(--rd);z-index:2}.np{position:absolute;left:2px;z-index:2;background:var(--rd);color:#fff;font-size:11px;border-radius:6px;padding:2px 5px;transform:translateY(-50%)}
+.lps{position:absolute;top:calc(38% + 100px);left:16px;right:16px;bottom:120px;overflow-y:auto;scrollbar-width:none}
+.lr{display:flex;justify-content:space-between;padding:12px 6px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums;font-size:15px;color:var(--m1)}.lr:first-child{animation:up .4s var(--e)}
+.wh{display:flex;justify-content:space-between;align-items:center}.wh .chip{padding:7px 12px;font-size:13px}.wcr{padding:14px 20px}

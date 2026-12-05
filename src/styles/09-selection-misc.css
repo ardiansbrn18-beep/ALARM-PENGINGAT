@@ -1,0 +1,14 @@
+.card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.card .l{flex:1;min-width:0}
+.ck{flex:none;width:0;height:26px;border-radius:50%;border:2px solid var(--m2);opacity:0;margin-right:0;display:grid;place-items:center;overflow:hidden;transition:width .4s var(--e),margin .4s var(--e),opacity .3s,background .25s,border-color .25s}
+.ck svg{width:16px;transform:scale(0);transition:transform .3s var(--sp)}
+.selmode .ck{width:26px;margin-right:14px;opacity:1}.card.sel .ck{background:var(--b);border-color:var(--b)}.card.sel .ck svg{transform:scale(1)}
+.selmode .card .sw{opacity:.3;pointer-events:none}.card .sw{transition:background .3s,opacity .3s}
+#sbar{position:absolute;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:var(--c2);border-radius:28px;padding:8px;display:flex;align-items:center;gap:4px;z-index:6;box-shadow:0 8px 28px var(--sh);transform:translateY(160%);transition:transform .5s var(--sp)}
+#sbar.on{transform:none}#sbar b{flex:1;text-align:center;font-weight:400;font-size:15px}#sbar button{min-height:44px;padding:11px 14px;border-radius:20px;font-size:14px}
+#sbar .rdb{background:var(--rd);color:#fff;transition:opacity .25s,transform .15s}#sbar .rdb.off{opacity:.4;pointer-events:none}
+.pg.tlv{overflow:hidden;display:flex;flex-direction:column;padding-bottom:0}.pg.tlv #vw,.pg.tlv #vd{flex:1;min-height:0;flex-direction:column}.pg.tlv #vw:not([hidden]),.pg.tlv #vd:not([hidden]){display:flex}
+.tgw{flex:1;overflow-y:auto;scrollbar-width:none}.tgw::after{content:"";display:block;height:90px}#vw .te{font-size:10px;padding:3px}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.fl{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.adr{padding-bottom:2px}.adc{padding:0 1px;min-width:0}.ate{background:rgba(43,124,255,.24);border-radius:6px;padding:2px 4px;font-size:10px;margin-bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}.ag span{white-space:nowrap}
+.sw::before{content:"";position:absolute;inset:-9px -6px}

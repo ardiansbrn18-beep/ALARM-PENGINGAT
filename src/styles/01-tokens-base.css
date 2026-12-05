@@ -1,0 +1,10 @@
+:root{color-scheme:dark;--b:#2b7cff;--bt:#2b7cff;--et:#ff8a8a;--bb:#2468e6;--rd:#d03a3f;--bg:#000;--tx:#fff;--c:#262626;--c2:#2d2d2d;--i:#333;--b2:#444;--h:#3c3c3c;--m1:#aaa;--m2:#8a8a8a;--m3:#909090;--off:#666;--ln:#303030;--ln2:#1c1c1c;--sw:#4a4a4a;--th:#e4e4e4;--we:#5b95ff;--ac2:#6aa2ff;--sh:#000c;--cs:none;--ov:rgba(0,0,0,.62);--rg1:#10264d;--e:cubic-bezier(.2,.8,.2,1);--sp:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f3f7;--tx:#111;--c:#fff;--c2:#fff;--i:#eceef2;--b2:#e3e5ea;--h:#e6e8ee;--m1:#666;--m2:#6b6b72;--m3:#6b6b72;--off:#b4b5bb;--ln:#dcdde3;--ln2:#e1e2e8;--sw:#c9cad1;--th:#fff;--we:#2559c9;--bt:#1f5fd6;--et:#b3261e;--ac2:#1f5fd6;--sh:#0000002e;--cs:0 1px 3px #00000014;--ov:rgba(20,24,40,.38);--rg1:#d6e4ff}
+html.tt *,html.tt *::after{transition-property:background-color,color,border-color,fill,stroke,box-shadow!important;transition-duration:.45s!important;transition-delay:0s!important}
+.card,.ag,.rb,.tch,.bar input{box-shadow:var(--cs)}.seg{display:flex;gap:4px}.seg .chip{padding:8px 10px;font-size:13px;background:var(--i)}.seg .chip.on{background:var(--bb)}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:inherit}
+body{background:var(--bg);color:var(--tx);font:300 16px "Segoe UI",Roboto,"Helvetica Neue",sans-serif;height:100dvh;display:flex;justify-content:center;overflow:hidden}
+button,input,select{color:inherit;font-weight:300;border:0;outline:0;background:none;cursor:pointer}
+
+#app{position:relative;width:100%;max-width:430px;height:100%;overflow:hidden}

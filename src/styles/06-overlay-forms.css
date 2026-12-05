@@ -1,0 +1,19 @@
+.ov{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,0);transition:background .35s,backdrop-filter .35s}
+.ov.in{animation:none;background:var(--ov);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bx{width:100%;max-height:92%;overflow-y:auto;background:var(--c);border-radius:32px;padding:22px 20px;transform:translateY(50px) scale(.92);opacity:0;transition:transform .45s var(--sp),opacity .25s;scrollbar-width:none}
+.ov.in .bx{transform:none;opacity:1}
+.bx h2{font-size:20px;font-weight:400;text-align:center}
+.bx input,.bx select{width:100%;background:var(--i);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:15px;cursor:text}
+.row{display:flex;gap:8px}.dys{display:flex;gap:4px;margin:10px 0}.dys .chip{flex:1;padding:9px 0;font-size:12px;text-align:center;background:var(--i)}.dys .chip.on{background:var(--bb)}
+.dl{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--m1);margin-top:8px;gap:10px}.dl input{width:auto;margin:0}
+.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--e)}.ex.open{grid-template-rows:1fr}.ex>div{overflow:hidden}
+.btns{display:flex;gap:12px;margin-top:14px}
+.b1,.b2{flex:1;height:54px;border-radius:27px;font-size:16px;font-weight:400;transition:transform .15s}
+.b1{background:var(--bb);color:#fff}.b2{background:var(--b2)}.b1.rd{background:var(--rd)}
+.del2{width:100%;margin-top:8px;color:#ff6b6b;padding:10px;font-size:14px}
+.err{color:#ff7b7b;font-size:13px;text-align:center;margin-top:6px}.err.sh{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.st{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-size:15px}
+.hi{display:flex;justify-content:space-between;gap:10px;padding:11px 4px;border-bottom:1px solid var(--ln);font-size:14px}.hi small{color:var(--m1)}
+.mn{position:absolute;top:calc(max(env(safe-area-inset-top),12px) + 56px);right:12px;background:var(--c2);border-radius:18px;padding:6px;z-index:15;transform-origin:top right;transform:scale(.7);opacity:0;transition:transform .3s var(--sp),opacity .2s;box-shadow:0 10px 30px var(--sh)}
+.mn.in{transform:none;opacity:1}.mn button{display:block;width:100%;padding:12px 18px;font-size:15px;text-align:left;white-space:nowrap;border-radius:12px}.mn button:active{background:var(--h);transform:none}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" id="tc" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alarm">
+<title>Rancang Bangun Sistem Alarm dan Pengingat Terjadwal</title>
+<link rel="stylesheet" href="styles/01-tokens-base.css">
+<link rel="stylesheet" href="styles/02-layout.css">
+<link rel="stylesheet" href="styles/03-alarms.css">
+<link rel="stylesheet" href="styles/04-calendar.css">
+<link rel="stylesheet" href="styles/05-clock-timer.css">
+<link rel="stylesheet" href="styles/06-overlay-forms.css">
+<link rel="stylesheet" href="styles/07-toast-ring.css">
+<link rel="stylesheet" href="styles/08-calendar-views.css">
+<link rel="stylesheet" href="styles/09-selection-misc.css">
+<link rel="stylesheet" href="styles/10-auth.css">
+<link rel="stylesheet" href="styles/11-accessibility.css">
+</head><body>
+<div id="app">
+<button id="tg" aria-label="Ganti tema"></button><button id="mb" aria-label="Menu">&#8942;</button>
+<section class="pg on" id="p0"><h1>Alarm</h1><div class="nx" id="nx"></div>
+<div class="bar"><input id="q" placeholder="Cari label alarm…" maxlength="30" aria-label="Cari alarm berdasarkan label"><button class="chip" id="so" aria-label="Urutkan alarm">Jam</button></div>
+<div class="fl" id="fl"></div><div id="ls"></div></section>
+<section class="pg"><div class="ch"><h1 id="cy"></h1><div><button id="pv" aria-label="Sebelumnya">&#8249;</button><button id="nn" aria-label="Berikutnya">&#8250;</button></div></div>
+<div class="seg2" id="cvs"><button class="chip" data-v="y">Tahun</button><button class="chip on" data-v="m">Bulan</button><button class="chip" data-v="w">Minggu</button><button class="chip" data-v="d">Hari</button></div><div id="vy" hidden></div><div id="vw" hidden></div><div id="vd" hidden></div><div id="vm"><div class="wd"><span>MIN</span><span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span></div>
+<div class="gd" id="gd"></div><div class="hb"></div><div id="ag"></div></div></section>
+<section class="pg"><h1>Jam</h1><svg id="ck" viewBox="0 0 200 200"></svg><div class="dgt" id="dg"></div><div class="sub" id="dt"></div><div class="sub" id="cn" style="color:var(--ac2)"></div>
+<div class="ah wh" style="margin-top:18px">Jam dunia<button class="chip" id="wa">+ Tambah</button></div><div id="wl"></div><div class="ah" style="margin-top:18px">Agenda hari ini</div><div id="ta"></div></section>
+<section class="pg"><h1>Stopwatch</h1><div class="mid" id="sd">00:00.00</div><div class="lps" id="lp"></div><div class="ctl" style="gap:28px"><button class="rb" id="sr" aria-label="Reset"></button><button class="rb" id="sl" aria-label="Lap"></button><button class="rb" id="sp" aria-label="Mulai"></button></div></section>
+<section class="pg"><h1>Timer</h1>
+<div class="vw" id="tse"><div class="wr" id="tw"></div><div class="tch" id="tch">00:05:00</div></div>
+<div class="vw hid" id="trn"><div class="rg"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="122" style="fill:var(--c);stroke:var(--ln)" stroke-width="10"/><circle id="tpg" cx="130" cy="130" r="122" fill="none" stroke="#2b7cff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 130 130)" style="stroke-dasharray:766.5"/><circle cx="130" cy="8" r="6" fill="#2b7cff"/></svg><div class="tx"><div id="tt">00:00:00</div><small id="tl"></small></div></div></div>
+<div class="ctl" id="tb"></div></section>
+<div id="sbar"><button id="sx">Batal</button><b id="sn">0 dipilih</b><button id="sa">Semua</button><button class="rdb off" id="sd2">Hapus</button></div><button id="fab" aria-label="Tambah">+</button><nav id="nv"></nav><div id="toast" role="status" aria-live="polite"></div>
+</div>
+<!-- Urutan script = urutan eksekusi. Jangan diubah. Berkas baru taruh sebelum main.js -->
+<script src="config/config.js"></script>
+<script src="core/helpers.js"></script>
+<script src="services/supabase.client.js"></script>
+<script src="core/validators.js"></script>
+<script src="core/storage.js"></script>
+<script src="core/state.js"></script>
+<script src="ui/overlay.js"></script>
+<script src="services/audio.js"></script>
+<script src="services/notifications.js"></script>
+<script src="ui/wheel-picker.js"></script>
+<script src="features/alarms/alarms.js"></script>
+<script src="features/alarms/selection.js"></script>
+<script src="features/calendar/calendar.js"></script>
+<script src="features/clock/agenda.js"></script>
+<script src="features/alarms/ring.js"></script>
+<script src="features/settings/settings.js"></script>
+<script src="features/clock/analog-clock.js"></script>
+<script src="features/clock/world-clock.js"></script>
+<script src="features/stopwatch/stopwatch.js"></script>
+<script src="features/timer/timer.js"></script>
+<script src="features/auth/auth.js"></script>
+<script src="features/sync/sync.js"></script>
+<script src="core/router.js"></script>
+<script src="features/clock/clock-loop.js"></script>
+<script src="main.js"></script>
+</body></html>

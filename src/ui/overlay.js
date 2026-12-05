@@ -1,0 +1,7 @@
+/* @berkas: src/ui/overlay.js | riwayat tombol back, toast, modal, dialog konfirmasi | asal: baris 219-224 alarm-pengingat.html */
+/* ---------- util ---------- */
+let HD=0;const hpush=()=>{try{history.pushState({d:HD+1},'');return ++HD}catch(e){return 0}},hback=()=>{HD=Math.max(0,HD-1);try{history.back()}catch(e){}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('in');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('in'),2600)}
+function modal(h,c){const o=el('div','ov');o.innerHTML=`<div class="bx ${c||''}">${h}</div>`;app.append(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('in')));o.t0=Date.now();o.hp=hpush();o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.close=pop=>{if(o.cl)return;o.cl=1;o.classList.remove('in');o.classList.add('out');setTimeout(()=>o.remove(),400);o.cb&&o.cb();if(pop!==1&&o.hp)hback()};o.addEventListener('pointerdown',e=>{if(e.target===o&&Date.now()-o.t0>450)o.close()});return o}
+function ask(t,m,ok,ne){return new Promise(r=>{const o=modal(`<h2>${t}</h2><p class="sub">${m}</p><div class="btns"><button class="b2" id="no">Batal</button><button class="b1${ne?'':' rd'}" id="yes">${ok||'Hapus'}</button></div>`);o.cb=()=>r(false);o.querySelector('#no').onclick=()=>o.close();o.querySelector('#yes').onclick=()=>{r(true);o.close()}})}
+const err=m=>{const r=$('#er');r.textContent=m;r.classList.remove('sh');void r.offsetWidth;r.classList.add('sh')};

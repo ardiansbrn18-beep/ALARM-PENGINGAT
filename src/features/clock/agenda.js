@@ -1,0 +1,2 @@
+/* @berkas: src/features/clock/agenda.js | agenda hari ini di tab Jam | asal: baris 339-339 alarm-pengingat.html */
+function rTa(){rW();const n=new Date();$('#dt').textContent='Waktu lokal · '+n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});const L=dayItems(ymd(n),1);$('#ta').innerHTML=L.length?rows(L):'<div class="em" style="padding:24px 0">Tidak ada agenda hari ini</div>'}
