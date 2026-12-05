@@ -8,5 +8,12 @@
     "check": "node scripts/check.mjs",
     "sync": "cap sync android",
     "android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
   }
 }
