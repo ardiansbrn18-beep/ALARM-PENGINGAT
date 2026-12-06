@@ -21,7 +21,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true })
   .flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 for (const p of walk(src)) {
   const rel = path.relative(src, p).split(path.sep).join('/');
-  if (rel.endsWith('.js') && rel !== 'sw.js' && rel !== 'config/config.example.js' && !listed.includes(rel)) {
+  if (rel.endsWith('.js') && rel !== 'sw.js' && !rel.startsWith('vendor/') && rel !== 'config/config.example.js' && !listed.includes(rel)) {
     fail('berkas .js belum terdaftar di index.html: ' + rel);
   }
 }

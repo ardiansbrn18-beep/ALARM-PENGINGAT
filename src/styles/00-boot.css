@@ -1,0 +1,5 @@
+/* Saat aplikasi baru dibuka, sembunyikan halaman utama sampai keputusan login diambil (mencegah halaman utama berkedip). */
+html.boot,html.boot body{background:var(--bg,#000)}
+html.boot #app>*:not(.au){visibility:hidden;animation:bootfs 0s 3s forwards}
+html.boot .au{opacity:1;transition:none}
+@keyframes bootfs{to{visibility:visible}}

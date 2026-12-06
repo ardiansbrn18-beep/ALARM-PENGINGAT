@@ -51,3 +51,33 @@ git remote add origin https://github.com/USERNAME/alarm-pengingat.git
 git push -u origin main
 ```
 Setelah clone di komputer lain, buat ulang config.js dari config.example.js.
+
+## 7. Alarm native, notifikasi interaktif, dan logo (v0.3)
+Jalankan dari folder proyek (PowerShell). Semua paket Capacitor harus versi mayor yang sama (misalnya 7.x):
+```powershell
+npm ls @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
+```
+Lalu:
+```powershell
+node scripts/vendor.mjs
+node scripts/setup-android.mjs
+npx cap sync android
+```
+- `vendor.mjs`: menyalin berkas JS Capacitor ke `src/vendor`.
+- `setup-android.mjs`: menambah kode alarm native (Java), izin, komponen di AndroidManifest, ikon aplikasi, dan ikon notifikasi. Aman diulang.
+
+Di Android Studio: **File > Sync Project with Gradle Files**, lalu **Build > Clean Project**, lalu buat APK ulang. **Hapus aplikasi lama dari HP**, lalu pasang APK baru.
+
+Uji:
+1. Buka aplikasi, izinkan notifikasi.
+2. Menu titik tiga > **Pengaturan** > **Tes bunyi alarm (10 detik)**. Keluar dari aplikasi dan kunci layar.
+3. Nada alarm bawaan HP berbunyi berulang. Buka panel notifikasi: suara harus tetap berbunyi.
+4. Tombol **Matikan** dan **Tunda** di notifikasi bekerja tanpa membuka aplikasi.
+5. Jalankan timer atau stopwatch lalu keluar aplikasi: notifikasi dengan angka berjalan muncul.
+6. Buat acara kalender 2 menit lagi: notifikasi acara muncul dengan nada notifikasi HP.
+
+Agar alarm tidak dimatikan sistem:
+- Pengaturan HP > Aplikasi > Alarm > Baterai > **Tanpa batasan**.
+- Xiaomi, Oppo, Vivo, Realme: aktifkan juga **Mulai otomatis (Autostart)**.
+
+Mengganti suara: alarm dan timer memakai **nada alarm** HP (Jam/Alarm di pengaturan Android). Acara dan pengingat memakai **nada notifikasi** HP, bisa diubah per jenis di Pengaturan HP > Aplikasi > Alarm > Notifikasi.

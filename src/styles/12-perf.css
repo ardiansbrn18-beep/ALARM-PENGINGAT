@@ -1,0 +1,9 @@
+/* Perbaikan kelancaran animasi di WebView Android */
+.pg{will-change:transform,opacity}
+.pg.wm{visibility:visible;opacity:.01;pointer-events:none}
+.ov{will-change:opacity;transition:background .3s}
+.ov.in{backdrop-filter:none;-webkit-backdrop-filter:none}
+.bx,.mn,.rg2{will-change:transform,opacity}
+#fab,nav svg{will-change:transform}
+/* Di APK, bunyi alarm memakai suara alarm bawaan HP, jadi pilihan nada di form disembunyikan */
+html.nat #tn{display:none}

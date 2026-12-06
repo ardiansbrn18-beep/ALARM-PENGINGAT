@@ -25,6 +25,11 @@ Setiap berkas diawali komentar `@berkas` yang menyebut asalnya (nomor baris di `
 | Konfigurasi Supabase dan sesi awal | `services/supabase.client.js` |
 | Nada alarm | `services/audio.js` |
 | Notifikasi | `services/notifications.js` |
+| Jembatan JS ke alarm native (jadwal 14 hari, ring, timer/stopwatch live) | `services/native-alarms.js` |
+| Kode alarm native Android (Java) | `resources/android-src/*.java` |
+| Ikon aplikasi dan ikon notifikasi | `resources/android-res/`, `resources/logo/logo.svg` |
+| Menu titik tiga per tab | `features/settings/settings.js` (`tabMenu`) |
+| Perbaikan animasi dan layar boot | `styles/12-perf.css`, `styles/00-boot.css` |
 | Validasi dan normalisasi data | `core/validators.js` |
 | Simpan/muat data lokal | `core/storage.js` |
 | Tema, format jam, state UI | `core/state.js` |

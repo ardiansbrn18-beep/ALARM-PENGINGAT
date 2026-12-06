@@ -9,7 +9,7 @@ if(TM.st===1||TM.st===2){const h=Math.floor(TM.tot/3600),m=Math.floor(TM.tot%360
 $('#tb').onclick=e=>{const bt=e.target.closest('button');if(!bt)return;const a=bt.dataset.a;
 if(a==='s'){const t=tot();if(!t)return toast('Atur durasi dulu');TM.tot=t;TM.end=Date.now()+t*1e3;TM.st=1}
 if(a==='p'){TM.left=TM.end-Date.now();TM.st=2}if(a==='r'){TM.end=Date.now()+TM.left;TM.st=1}if(a==='x')TM.st=0;saveTm();rTm();drawTm()};
-const saveTm=()=>{try{localStorage.setItem(KU('alarm_tm'),JSON.stringify(TM))}catch(e){}};
+const saveTm=()=>{try{localStorage.setItem(KU('alarm_tm'),JSON.stringify(TM))}catch(e){}if(typeof naSync==='function')naSync()};
 try{const t=JSON.parse(localStorage.getItem(KU('alarm_tm'))||'null');if(t&&[0,1,2].includes(t.st)&&Number.isFinite(t.end)&&Number.isFinite(t.left)&&Number.isFinite(t.tot)){Object.assign(TM,{st:t.st,end:t.end,left:t.left,tot:t.tot});if(TM.st===1&&TM.end<=Date.now()){TM.st=0;saveTm();setTimeout(()=>toast('Timer selesai saat aplikasi tertutup'),700)}}}catch(e){}
 function drawTm(){const l=TM.st===1?Math.max(0,TM.end-Date.now()):TM.st===2?TM.left:TM.tot*1e3;$('#tt').textContent=tmS(Math.ceil(l/1e3));$('#tpg').style.strokeDashoffset=766.5*(1-(TM.tot?l/(TM.tot*1e3):1))}
-function tickTm(){if(TM.st===1&&TM.end-Date.now()<=0){TM.st=0;saveTm();rTm();showRing({time:tmS(TM.tot),title:'Timer selesai',tone:0})}}
+function tickTm(){if(TM.st===1&&TM.end-Date.now()<=0){TM.st=0;saveTm();rTm();if(!(typeof naActive==='function'&&naActive()))showRing({time:tmS(TM.tot),title:'Timer selesai',tone:0})}}

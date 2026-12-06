@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<html lang="id" class="boot"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" id="tc" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alarm">
 <title>Rancang Bangun Sistem Alarm dan Pengingat Terjadwal</title>
+<link rel="stylesheet" href="styles/00-boot.css">
 <link rel="stylesheet" href="styles/01-tokens-base.css">
 <link rel="stylesheet" href="styles/02-layout.css">
 <link rel="stylesheet" href="styles/03-alarms.css">
@@ -14,6 +15,9 @@
 <link rel="stylesheet" href="styles/09-selection-misc.css">
 <link rel="stylesheet" href="styles/10-auth.css">
 <link rel="stylesheet" href="styles/11-accessibility.css">
+<link rel="stylesheet" href="styles/12-perf.css">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 </head><body>
 <div id="app">
 <button id="tg" aria-label="Ganti tema"></button><button id="mb" aria-label="Menu">&#8942;</button>
@@ -57,5 +61,6 @@
 <script src="features/sync/sync.js"></script>
 <script src="core/router.js"></script>
 <script src="features/clock/clock-loop.js"></script>
+<script src="services/native-alarms.js"></script>
 <script src="main.js"></script>
 </body></html>

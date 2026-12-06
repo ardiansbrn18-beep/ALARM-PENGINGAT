@@ -40,7 +40,7 @@ try{localStorage.removeItem('alarm_guest')}catch(e){}authCek(msg,'Mengalihkan ke
 const AVcur=()=>{const p=$('#auth .ap.on');return p?p.id.slice(2):'login'};
 function authOpen(v){let a=$('#auth');if(!a){a=el('div','au');a.id='auth';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-labelledby','atl');a.innerHTML=AUTH_HTML;app.append(a);wireAuth(a)}
 document.querySelectorAll('#app>*:not(#auth)').forEach(e=>{e.inert=true});$('#a-guest').hidden=!!SB.wajib;requestAnimationFrame(()=>a.classList.add('in'));authGo(v||'login',1)}
-function authClose(){const a=$('#auth');if(!a)return;a.classList.remove('in');document.querySelectorAll('#app>*').forEach(e=>{e.inert=false});setTimeout(()=>a.remove(),400)}
+function authClose(){document.documentElement.classList.remove('boot');const a=$('#auth');if(!a)return;a.classList.remove('in');document.querySelectorAll('#app>*').forEach(e=>{e.inert=false});setTimeout(()=>a.remove(),400)}
 function wireAuth(a){
 a.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){authGo(g.dataset.go,g.dataset.go==='login'?-1:1);return}
 const ey=e.target.closest('.eye');if(ey){const i=$('#'+ey.dataset.for),sh=i.type==='password';i.type=sh?'text':'password';ey.innerHTML=sh?EYEX:EYE;ey.setAttribute('aria-pressed',sh);ey.setAttribute('aria-label',sh?'Sembunyikan password':'Tampilkan password');return}

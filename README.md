@@ -28,7 +28,7 @@ Peta lengkap "mau ubah apa, buka file mana" ada di [docs/ARSITEKTUR.md](docs/ARS
 Ikuti [docs/SETUP.md](docs/SETUP.md). Untuk Supabase: [docs/SUPABASE.md](docs/SUPABASE.md).
 
 ## Keterbatasan saat ini
-- Alarm saat aplikasi tertutup atau layar mati belum berbunyi. Perlu plugin notifikasi lokal Capacitor (tahap berikutnya).
+- Alarm native (v0.3) menjadwalkan alarm 14 hari ke depan setiap aplikasi dibuka atau data berubah. Jika aplikasi tidak dibuka lebih dari 14 hari, alarm berulang berhenti. Bunyi berhenti otomatis sesuai pengaturan 'Berhenti otomatis'.
 - Tautan konfirmasi email Supabase memakai `location.hash` dan butuh deep link agar bisa kembali ke APK. Belum ditangani.
 - Ikon aplikasi belum ada (`src/assets/icons/` masih kosong).
 - Kode berjalan sebagai script biasa (bukan ES modules) agar perilakunya identik dengan file aslinya. Lihat catatan di ARSITEKTUR.md.
