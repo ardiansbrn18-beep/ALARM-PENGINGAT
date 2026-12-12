@@ -41,9 +41,10 @@ async function naInit() {
     document.documentElement.classList.add('nat');
     await naPoll();
     NA.hold = false;
+    naQuick();
     naSync();
     setInterval(() => { NA.sig = ''; naSync(); }, 3 * 36e5);
-    addEventListener('visibilitychange', () => { if (!document.hidden) { naPoll(); naSync(); } });
+    addEventListener('visibilitychange', () => { if (!document.hidden) { naPoll(); naSync(); naQuick(); } });
   } catch (e) {
     NA.err = String((e && e.message) || e);
     NA.ok = false; NA.hold = false;
@@ -167,4 +168,16 @@ function naTest() {
   NA.sig = '';
   naSync();
   toast('Alarm uji berbunyi 10 detik lagi. Kamu boleh keluar dari aplikasi.');
+}
+
+/* Tombol cepat: menekan lama ikon aplikasi di layar utama (Tambah alarm, Tambah acara, Timer, Stopwatch). */
+async function naQuick() {
+  try {
+    const r = await NA.Eng.launch(), q = r && r.quick;
+    if (!q || $('#auth')) return;
+    if (q === 'add-alarm') { go(0); openAl(); }
+    else if (q === 'add-event') { go(1); openEv(null, sel); }
+    else if (q === 'timer') go(4);
+    else if (q === 'stopwatch') go(3);
+  } catch (e) { /* abaikan */ }
 }

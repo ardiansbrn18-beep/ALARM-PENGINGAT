@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_add_alarm_short">Tambah alarm</string>
+    <string name="shortcut_add_alarm_long">Buat alarm baru</string>
+    <string name="shortcut_add_event_short">Tambah acara</string>
+    <string name="shortcut_add_event_long">Buat acara kalender baru</string>
+    <string name="shortcut_timer_short">Timer</string>
+    <string name="shortcut_timer_long">Buka timer</string>
+    <string name="shortcut_stopwatch_short">Stopwatch</string>
+    <string name="shortcut_stopwatch_long">Buka stopwatch</string>
+</resources>

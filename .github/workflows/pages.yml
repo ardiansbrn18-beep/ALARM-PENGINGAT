@@ -1,0 +1,57 @@
+# Mengunggah versi web aplikasi ke GitHub Pages.
+# Dipakai sebagai tujuan tautan konfirmasi email dan reset sandi dari Supabase.
+# Pengaturan: Settings > Pages > Source = "GitHub Actions"
+# Variabel repository (Settings > Secrets and variables > Actions > Variables): SUPABASE_URL dan SUPABASE_KEY
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Buat config.js dari variabel repository
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          export REDIRECT="https://${OWNER}.github.io/${REPO}/"
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::warning::Variabel SUPABASE_URL / SUPABASE_KEY belum diisi. Halaman web berjalan tanpa Supabase."
+          fi
+          node -e "const c={url:process.env.SUPABASE_URL||'',key:process.env.SUPABASE_KEY||'',wajib:false,redirect:process.env.REDIRECT};require('fs').writeFileSync('src/config/config.js','window.ALARM_CONFIG='+JSON.stringify(c)+';\n')"
+
+      - name: Atur Pages
+        uses: actions/configure-pages@v5
+
+      - name: Unggah folder src
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: src
+
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

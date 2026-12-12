@@ -28,6 +28,10 @@ Setiap berkas diawali komentar `@berkas` yang menyebut asalnya (nomor baris di `
 | Jembatan JS ke alarm native (jadwal 14 hari, ring, timer/stopwatch live) | `services/native-alarms.js` |
 | Kode alarm native Android (Java) | `resources/android-src/*.java` |
 | Ikon aplikasi dan ikon notifikasi | `resources/android-res/`, `resources/logo/logo.svg` |
+| Tombol cepat ikon aplikasi (Java: `MainActivity`, `AlarmEnginePlugin.launch`; JS: `naQuick`) | `resources/android-src/`, `resources/android-res/xml/shortcuts.xml`, `services/native-alarms.js` |
+| Splash screen | `resources/android-splash/splash.xml`, `scripts/setup-android.mjs` |
+| Deploy web ke GitHub Pages | `.github/workflows/pages.yml` |
+| Penandatanganan APK rilis dan versi | `scripts/setup-signing.mjs`, `scripts/bump-version.mjs` |
 | Menu titik tiga per tab | `features/settings/settings.js` (`tabMenu`) |
 | Perbaikan animasi dan layar boot | `styles/12-perf.css`, `styles/00-boot.css` |
 | Validasi dan normalisasi data | `core/validators.js` |

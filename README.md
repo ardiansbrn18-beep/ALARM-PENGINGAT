@@ -22,6 +22,8 @@ src/
 supabase/migrations/         SQL database
 docs/                        panduan
 ```
+Panduan tambahan: [docs/EMAIL.md](docs/EMAIL.md) (konfirmasi email) dan [docs/RILIS.md](docs/RILIS.md) (APK rilis bertanda tangan).
+
 Peta lengkap "mau ubah apa, buka file mana" ada di [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md).
 
 ## Mulai

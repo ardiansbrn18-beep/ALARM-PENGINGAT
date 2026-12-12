@@ -43,7 +43,8 @@ if (fs.existsSync(resSrc)) {
     const rel = path.relative(resSrc, f);
     const to = path.join(resDst, rel);
     fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.copyFileSync(f, to);
+    if (f.endsWith('.xml')) fs.writeFileSync(to, fs.readFileSync(f, 'utf8').split('__PACKAGE__').join(pkg));
+    else fs.copyFileSync(f, to);
     nres++;
   }
 }
@@ -57,6 +58,37 @@ if (fs.existsSync(raw)) {
     console.log('Dihapus (tidak dipakai): res/raw/' + f);
   }
 }
+
+// ---- 4b. splash screen ----
+const stylesPath = path.join(resDst, 'values', 'styles.xml');
+let splashMsg = 'styles.xml tidak ditemukan, splash tidak diubah';
+if (fs.existsSync(stylesPath)) {
+  let st = fs.readFileSync(stylesPath, 'utf8');
+  if (st.includes('windowSplashScreenBackground')) {
+    splashMsg = 'sudah diatur';
+  } else {
+    const re = /<style\s+name="AppTheme\.NoActionBarLaunch"[^>]*>[\s\S]*?<\/style>/;
+    const mm = re.exec(st);
+    if (mm && /Theme\.SplashScreen/.test(mm[0])) {
+      const NLs = st.includes('\r\n') ? '\r\n' : '\n';
+      const block = mm[0].replace(/<\/style>/, '    <item name="windowSplashScreenBackground">#4A32C9</item>' + NLs +
+        '        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>' + NLs + '    </style>');
+      st = st.replace(mm[0], block);
+      fs.writeFileSync(stylesPath, st);
+      let removed = 0;
+      for (const d of fs.readdirSync(resDst).filter((x) => x.startsWith('drawable'))) {
+        const f = path.join(resDst, d, 'splash.png');
+        if (fs.existsSync(f)) { fs.unlinkSync(f); removed++; }
+      }
+      fs.mkdirSync(path.join(resDst, 'drawable'), { recursive: true });
+      fs.copyFileSync(path.join(root, 'resources', 'android-splash', 'splash.xml'), path.join(resDst, 'drawable', 'splash.xml'));
+      splashMsg = 'diatur (' + removed + ' berkas splash.png lama dihapus)';
+    } else {
+      splashMsg = 'styles.xml berbeda dari dugaan, splash TIDAK diubah (kirim isi styles.xml ke Claude)';
+    }
+  }
+}
+console.log('Splash: ' + splashMsg);
 
 // ---- 5. AndroidManifest ----
 const mfPath = path.join(androidMain, 'AndroidManifest.xml');
@@ -94,6 +126,18 @@ if (!mf.includes('AlarmRingService')) {
   mf = mf.slice(0, end).replace(/[ \t]*$/, '') + comp + NL + '    ' + mf.slice(end);
   addedComp = true;
 }
+let addedShort = false;
+if (!mf.includes('android.app.shortcuts')) {
+  const am = /<activity\b[^>]*MainActivity[^>]*>[\s\S]*?<\/activity>/.exec(mf);
+  if (am) {
+    const endIdx = am.index + am[0].lastIndexOf('</activity>');
+    const ins = '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />' + NL + '        ';
+    mf = mf.slice(0, endIdx).replace(/[ \t]*$/, '') + '    ' + ins.trimStart().replace(/^/, '') + mf.slice(endIdx);
+    addedShort = true;
+  } else {
+    console.log('PERINGATAN: <activity> MainActivity tidak ditemukan, tombol cepat tidak dipasang');
+  }
+}
 fs.writeFileSync(mfPath, mf);
-console.log('Manifest: ' + addPerm.length + ' izin ditambah, komponen alarm ' + (addedComp ? 'ditambah' : 'sudah ada'));
+console.log('Manifest: ' + addPerm.length + ' izin ditambah, komponen alarm ' + (addedComp ? 'ditambah' : 'sudah ada') + ', tombol cepat ' + (addedShort ? 'dipasang' : 'sudah ada'));
 console.log('Selesai. Lanjut: npx cap sync android');

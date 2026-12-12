@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+- Konfirmasi email: workflow GitHub Pages (`.github/workflows/pages.yml`) yang membuat `config.js` dari variabel repository, template email berbahasa Indonesia, dan panduan SMTP Gmail (`docs/EMAIL.md`).
+- Rilis: `scripts/setup-signing.mjs` dan `scripts/bump-version.mjs`, panduan keystore dan APK bertanda tangan (`docs/RILIS.md`), aturan `.gitignore` untuk keystore.
+- Splash screen berlogo (Android 12 ke atas dan versi lama).
+- Tombol cepat di ikon aplikasi: Tambah alarm, Tambah acara, Timer, Stopwatch.
+- Halaman konfirmasi di versi web menampilkan petunjuk kembali ke aplikasi.
+
 ## 0.3.0
 - Mesin alarm native Android (Java): alarm dan timer diputar lewat foreground service dengan nada alarm bawaan HP, berulang sampai dimatikan. Suara tidak berhenti saat panel notifikasi dibuka.
 - Notifikasi alarm interaktif: tombol Matikan dan Tunda langsung di notifikasi.

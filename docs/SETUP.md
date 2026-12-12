@@ -81,3 +81,12 @@ Agar alarm tidak dimatikan sistem:
 - Xiaomi, Oppo, Vivo, Realme: aktifkan juga **Mulai otomatis (Autostart)**.
 
 Mengganti suara: alarm dan timer memakai **nada alarm** HP (Jam/Alarm di pengaturan Android). Acara dan pengingat memakai **nada notifikasi** HP, bisa diubah per jenis di Pengaturan HP > Aplikasi > Alarm > Notifikasi.
+
+## 8. Splash screen dan tombol cepat (v0.4)
+`node scripts/setup-android.mjs` (langkah yang sama dengan bagian 7) juga memasang splash screen berlogo dan tombol cepat. Jalankan ulang, lalu `npx cap sync android`, buat APK ulang, dan pasang.
+- **Tombol cepat**: tekan lama ikon aplikasi di layar utama, muncul Tambah alarm, Tambah acara, Timer, dan Stopwatch.
+- **Splash screen**: layar pembuka berlatar ungu dengan logo. Di Android 12 ke atas yang tampil adalah logo di tengah layar. Kalau hasil skrip menulis "splash TIDAK diubah", kirim isi `android/app/src/main/res/values/styles.xml` ke Claude.
+
+## 9. Konfirmasi email dan rilis
+- Konfirmasi email lewat SMTP dan GitHub Pages: lihat `docs/EMAIL.md`.
+- APK rilis bertanda tangan dan Play Store: lihat `docs/RILIS.md`.

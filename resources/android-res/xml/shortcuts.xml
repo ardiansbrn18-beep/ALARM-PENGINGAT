@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_alarm"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add_alarm"
+        android:shortcutShortLabel="@string/shortcut_add_alarm_short"
+        android:shortcutLongLabel="@string/shortcut_add_alarm_long">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="__PACKAGE__" android:targetClass="__PACKAGE__.MainActivity">
+            <extra android:name="quick" android:value="add-alarm" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="add_event"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_event"
+        android:shortcutShortLabel="@string/shortcut_add_event_short"
+        android:shortcutLongLabel="@string/shortcut_add_event_long">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="__PACKAGE__" android:targetClass="__PACKAGE__.MainActivity">
+            <extra android:name="quick" android:value="add-event" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="timer"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_timer"
+        android:shortcutShortLabel="@string/shortcut_timer_short"
+        android:shortcutLongLabel="@string/shortcut_timer_long">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="__PACKAGE__" android:targetClass="__PACKAGE__.MainActivity">
+            <extra android:name="quick" android:value="timer" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="stopwatch"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_stopwatch"
+        android:shortcutShortLabel="@string/shortcut_stopwatch_short"
+        android:shortcutLongLabel="@string/shortcut_stopwatch_long">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="__PACKAGE__" android:targetClass="__PACKAGE__.MainActivity">
+            <extra android:name="quick" android:value="stopwatch" />
+        </intent>
+    </shortcut>
+</shortcuts>

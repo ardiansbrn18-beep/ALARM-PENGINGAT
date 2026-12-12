@@ -76,6 +76,6 @@ const at=p.get('access_token'),rt=p.get('refresh_token');if(!at||!rt)return fals
 if(!JW.test(at)||at.length>4096||rt.length>512){authOpen('login');gerr($('#f-login'),ERR_ID.otp_expired);return true}
 const tok={at,rt,exp:Date.now()+(+p.get('expires_in')||3600)*1e3};
 if(p.get('type')==='recovery'){AV.tok=tok;authOpen('baru');return true}
-authOpen('login');sbf('user',{method:'GET',token:at}).then(r=>{if(r.ok)authDone({access_token:at,refresh_token:rt,expires_in:Math.round((tok.exp-Date.now())/1e3),user:r.j},'Email terkonfirmasi');else gerr($('#f-login'),errMsg(r))});return true}
+authOpen('login');sbf('user',{method:'GET',token:at}).then(r=>{if(r.ok)authDone({access_token:at,refresh_token:rt,expires_in:Math.round((tok.exp-Date.now())/1e3),user:r.j},(typeof naNative==='function'&&naNative())?'Email terkonfirmasi':'Email terkonfirmasi. Buka aplikasi Alarm di HP, lalu masuk.');else gerr($('#f-login'),errMsg(r))});return true}
 function authGate(){if(!SB.on)return;if(authHash())return;if(AU)return;let g=false;try{g=localStorage.getItem('alarm_guest')==='1'}catch(e){}if(SB.wajib||!g)authOpen('login')}
 const acctHtml=()=>!SB.on?'':AU?`<div class="st" style="gap:10px"><div style="min-width:0"><b style="font-weight:400">${esc(AU.name||'Akun saya')}</b><div class="sub" style="text-align:left;margin:2px 0 0;overflow-wrap:anywhere">${esc(AU.email)}</div></div><button class="chip" id="acc-out">Keluar</button></div>${synHtml()}`:`<div class="st">Akun<button class="chip" id="acc-in">Masuk / Daftar</button></div>`;

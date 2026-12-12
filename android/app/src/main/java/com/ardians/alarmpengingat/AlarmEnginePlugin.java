@@ -14,6 +14,26 @@ import org.json.JSONArray;
 @CapacitorPlugin(name = "AlarmEngine")
 public class AlarmEnginePlugin extends Plugin {
 
+    private static volatile String quick;
+
+    /** Dipanggil MainActivity saat aplikasi dibuka lewat tombol cepat (menekan lama ikon aplikasi). */
+    static void setQuick(Intent i) {
+        if (i == null) return;
+        String q = i.getStringExtra("quick");
+        if (q != null && !q.isEmpty()) {
+            quick = q;
+            i.removeExtra("quick");
+        }
+    }
+
+    @PluginMethod
+    public void launch(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("quick", quick == null ? "" : quick);
+        quick = null;
+        call.resolve(r);
+    }
+
     @Override
     public void load() {
         AlarmStore.createChannels(getContext());
